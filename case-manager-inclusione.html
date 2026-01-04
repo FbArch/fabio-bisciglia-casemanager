@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Arch. Fabio Bisciglia - Architetto e Docente Specializzato. Metodo Progettavita 360°: protocollo integrato di Universal Design e Pedagogia Speciale per Progetti di Vita (D.Lgs. 62/2024, L. 328/00). Servizi tecnici per Ambiti Territoriali, Comuni, Scuole e Famiglie in Puglia.">
+    <meta name="keywords" content="case manager inclusione, progetto di vita, D.Lgs. 62/2024, architetto inclusione, PNRR Missione 5, ICF, Universal Design, Budget di Salute, PRO.V.I., Puglia, Brindisi">
+    <title>Case Manager Inclusione | Architetto e Docente | Progetto di Vita Puglia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2D6A4F;
+            --secondary: #40916C;
+            --accent: #F4A261;
+            --light: #F8F9FA;
+            --text-dark: #1B263B;
+            --text-light: #415A77;
+            --gradient-1: linear-gradient(135deg, #52B788 0%, #2D6A4F 100%);
+            --gradient-2: linear-gradient(135deg, #F4A261 0%, #E76F51 100%);
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background: var(--light);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            animation: slideDown 0.6s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -20%;
+            width: 60%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 48%, rgba(45, 106, 79, 0.03) 49%, rgba(45, 106, 79, 0.03) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(82, 183, 136, 0.03) 49%, rgba(82, 183, 136, 0.03) 51%, transparent 52%),
+                var(--gradient-1);
+            background-size: 30px 30px, 30px 30px, 100% 100%;
+            background-position: 0 0, 15px 15px, 0 0;
+            border-radius: 50% 0 0 50%;
+            opacity: 0.08;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .hero::after {
+            content: '🏛️ ♿ 🤝 🎓 🏠';
+            position: absolute;
+            top: 20%;
+            right: 5%;
+            font-size: 8rem;
+            opacity: 0.03;
+            letter-spacing: 2rem;
+            transform: rotate(-15deg);
+            animation: float 25s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            background: var(--gradient-2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 10px 30px rgba(45, 106, 79, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(45, 106, 79, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 8rem 0;
+            background: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        
+        .section-tag {
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .service-card {
+            background: var(--light);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        /* Target Audience Section */
+        .target-section {
+            padding: 8rem 0;
+            background: linear-gradient(135deg, rgba(82, 183, 136, 0.05) 0%, rgba(244, 162, 97, 0.05) 100%);
+            position: relative;
+        }
+        
+        /* Metodo 360 Section */
+        .metodo-section {
+            padding: 8rem 0;
+            background: var(--primary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .metodo-section::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+        
+        .metodo-section .section-tag {
+            color: var(--accent);
+        }
+        
+        .metodo-section h2 {
+            color: white;
+        }
+        
+        .metodo-section .section-header p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .metodo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .metodo-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s;
+        }
+        
+        .metodo-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+        
+        .metodo-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .metodo-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .metodo-card p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+        }
+        
+        .metodo-highlights {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .metodo-highlights li {
+            color: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+            list-style: none;
+        }
+        
+        .metodo-highlights li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        /* Why Choose Section */
+        .why-choose-section {
+            padding: 8rem 0;
+            background: white;
+        }
+        
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .why-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--light);
+            border-radius: 20px;
+            transition: all 0.4s;
+        }
+        
+        .why-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+        
+        .why-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 2rem;
+        }
+        
+        .why-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .why-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        /* Emergency Box */
+        .emergency-box {
+            background: var(--gradient-2);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 4rem auto;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(244, 162, 97, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .emergency-box::before {
+            content: '⚡';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 8rem;
+            opacity: 0.1;
+        }
+        
+        .emergency-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .emergency-box p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .btn-emergency {
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .btn-emergency:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .targets-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .target-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+        }
+        
+        .target-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+        
+        .target-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .target-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .target-card ul {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .target-card li {
+            padding: 0.8rem 0;
+            color: var(--text-light);
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .target-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 0;
+            background: var(--gradient-1);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .cta-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            background: var(--gradient-1);
+            color: white;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(45, 106, 79, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 2;
+            display: block;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Animations on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .targets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">Arch. Fabio Bisciglia</a>
+            <ul class="nav-links">
+                <li><a href="#servizi">Servizi</a></li>
+                <li><a href="#metodo">Metodo 360°</a></li>
+                <li><a href="#target">A chi mi rivolgo</a></li>
+                <li><a href="#contatti">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">🏛️ Architetto & Docente Specializzato</span>
+                <h1>Il Tuo Partner Tecnico<br>per il Progetto di Vita</h1>
+                <p>L'unico protocollo integrato che unisce <strong>Progettazione Universale (Universal Design)</strong> e <strong>Pedagogia Speciale</strong> per l'attuazione del D.Lgs. 62/2024 e della Legge 328/00.</p>
+                <p style="margin-top: 1rem; font-size: 1.1rem;">Supporto tecnico completo per Ambiti Territoriali, Comuni, Scuole e Famiglie nella costruzione di percorsi di inclusione sostenibili, finanziabili e a norma di legge.</p>
+                <div class="cta-buttons">
+                    <a href="#contatti" class="btn btn-primary">Richiedi una consulenza</a>
+                    <a href="#servizi" class="btn btn-secondary">Scopri i servizi</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 6rem 0; background: white;">
+        <div class="container">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--primary); text-align: center; margin-bottom: 2rem;">Chi sono e cosa faccio</h2>
+                
+                <div style="font-size: 1.15rem; line-height: 1.9; color: var(--text-light);">
+                    <p style="margin-bottom: 1.5rem;">Sono <strong>Fabio Bisciglia</strong>, architetto iscritto all'Ordine della Provincia di Brindisi (n. 581) e case manager dell'inclusione specializzato in Progetti di Vita secondo il D.Lgs. 62/2024.</p>
+                    
+                    <p style="margin-bottom: 1.5rem;">La mia <strong>doppia competenza</strong> – architettonica e socio-pedagogica – mi permette di affrontare l'inclusione in modo completo: so progettare spazi accessibili, conosco la normativa tecnica e le barriere architettoniche, ma so anche come funziona il sistema socio-sanitario, cosa sono i PEI, come si attiva un Profilo di Funzionamento e quali sono i diritti delle persone con disabilità.</p>
+                    
+                    <p style="margin-bottom: 1.5rem;"><strong>In pratica, cosa significa?</strong> Che quando lavoro con una famiglia, un Comune o una scuola, non mi limito a un aspetto del problema ma lo affronto a 360°:</p>
+                    
+                    <div style="background: var(--light); padding: 2rem; border-radius: 15px; margin: 2rem 0;">
+                        <p style="margin-bottom: 1rem;">🏠 <strong>Se la casa non è accessibile</strong>, progetto gli interventi necessari E ti aiuto a ottenere i contributi per realizzarli</p>
+                        <p style="margin-bottom: 1rem;">🏫 <strong>Se la scuola ha bisogno di supporto</strong>, collaboro con i docenti per PEI efficaci E valuto gli spazi per renderli inclusivi</p>
+                        <p style="margin-bottom: 1rem;">🏛️ <strong>Se sei un Comune con liste d'attesa</strong>, ti aiuto a ottimizzare le risorse E intercettare i fondi PNRR</p>
+                        <p>📋 <strong>E in tutto questo</strong>, gestisco io tutta la burocrazia: ASL, documenti, domande, rendicontazioni</p>
+                    </div>
+                    
+                    <p style="margin-bottom: 1.5rem;">Ho sviluppato il <strong>Metodo Progettavita 360°</strong>, un protocollo integrato che unisce audit ambientale secondo ICF, ingegneria dei fondi (PNRR, FNA, PRO.V.I.) e istruttoria amministrativa "chiavi in mano".</p>
+                    
+                    <p><strong>Il mio obiettivo?</strong> Far sì che il Progetto di Vita non sia solo un documento da compilare per obbligo normativo, ma diventi uno strumento reale per migliorare concretamente la qualità della vita delle persone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="servizi">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">I Miei Servizi</div>
+                <h2>Cosa posso fare per te</h2>
+                <p>Offro un supporto completo e personalizzato per costruire percorsi di inclusione efficaci e sostenibili</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">📋</div>
+                    <h3>Valutazione e Pianificazione</h3>
+                    <p>Analizzo in modo approfondito i bisogni della persona e del suo contesto di vita (casa, scuola, comunità) per progettare interventi personalizzati e sostenibili nel tempo.</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-light);">Include: audit ambientale secondo ICF-OMS, valutazione barriere architettoniche, analisi delle risorse territoriali disponibili, identificazione fondi e finanziamenti applicabili (PNRR, FNA, PRO.V.I.).</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">🔗</div>
+                    <h3>Coordinamento Servizi</h3>
+                    <p>Faccio da ponte tra tutti gli attori coinvolti nel progetto di vita: enti locali, scuole, ASL, servizi socio-sanitari e famiglie. Un unico referente per comunicazioni efficaci e tempestive.</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-light);">Mi occupo di: organizzare e partecipare agli incontri di équipe multidisciplinare, facilitare la comunicazione tra servizi, garantire la continuità degli interventi, monitorare l'attuazione del Progetto di Vita.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">👥</div>
+                    <h3>Supporto alle Famiglie</h3>
+                    <p>Accompagno le famiglie passo dopo passo nell'accesso ai servizi e ai diritti, traducendo il "burocratese" in linguaggio chiaro e fornendo supporto pratico in ogni fase del percorso.</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-light);">Cosa faccio: ti guido nella richiesta del Progetto di Vita, ti assisto nelle convocazioni ASL per il Profilo di Funzionamento, ti aiuto a compilare domande per contributi e agevolazioni, ti affianco nei rapporti con uffici comunali e scuole.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">🎓</div>
+                    <h3>Progetti Scolastici Inclusivi</h3>
+                    <p>Collaboro con le scuole nella progettazione e implementazione di PEI (Piani Educativi Individualizzati) e PDP che siano davvero funzionali e realizzabili, non solo adempimenti burocratici.</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-light);">Supporto tecnico per: adeguamento spazi scolastici e abbattimento barriere, coordinamento tra docenti curriculari e di sostegno, formazione del personale scolastico, progettazione di ausili e tecnologie assistive, continuità educativa tra ordini di scuola.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">📊</div>
+                    <h3>Monitoraggio e Verifica</h3>
+                    <p>Il Progetto di Vita non è un documento statico: richiede verifiche periodiche per valutare l'efficacia degli interventi e apportare modifiche quando necessario.</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem; color: var(--text-light);">Include: incontri di verifica programmati con famiglia e servizi, valutazione del raggiungimento degli obiettivi, aggiustamento delle strategie in corso d'opera, documentazione per rendicontazione finanziamenti, report periodici per gli enti coinvolti.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">💼</div>
+                    <h3>Formazione e Consulenza Tecnica</h3>
+                    <p>Organizzo percorsi formativi per operatori sociali, insegnanti, personale comunale e tecnici degli Ambiti Territoriali per diffondere competenze nell'inclusione e nella gestione dei Progetti di Vita.</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rm; color: var(--text-light);">Tematiche: normativa aggiornata (D.Lgs. 62/2024), utilizzo del modello ICF, progettazione universale degli spazi, accesso ai finanziamenti PNRR e fondi nazionali, gestione delle liste d'attesa Art. 14 L. 328/00, prevenzione del contenzioso.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="metodo-section" id="metodo" style="background: var(--light); padding: 8rem 0;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--primary);">Il Protocollo</div>
+                <h2 style="color: var(--primary);">Metodo Progettavita 360</h2>
+                <p style="color: var(--text-dark);">Un approccio scientifico basato sul modello bio-psico-sociale ICF per trasformare i diritti in realtà tangibili.</p>
+            </div>
+            
+            <div class="metodo-grid">
+                <div class="metodo-card" style="background: white; border: 2px solid var(--primary);">
+                    <div class="metodo-number" style="color: var(--primary);">01</div>
+                    <h3 style="color: var(--primary);">Audit Ambientale ICF</h3>
+                    <p style="color: var(--text-dark);">Rilievo tecnico di barriere architettoniche e sensoriali con soluzioni di domotica assistiva personalizzate.</p>
+                    <ul class="metodo-highlights">
+                        <li style="color: var(--text-dark);">Analisi secondo modello ICF-OMS</li>
+                        <li style="color: var(--text-dark);">Mappatura barriere fisiche e sensoriali</li>
+                        <li style="color: var(--text-dark);">Progettazione Universal Design</li>
+                        <li style="color: var(--text-dark);">Soluzioni di domotica assistiva</li>
+                    </ul>
+                </div>
+                
+                <div class="metodo-card" style="background: white; border: 2px solid var(--primary);">
+                    <div class="metodo-number" style="color: var(--primary);">02</div>
+                    <h3 style="color: var(--primary);">Ingegneria dei Fondi</h3>
+                    <p style="color: var(--text-dark);">Orientamento e rendicontazione su finanziamenti PNRR (Missione 5), PRO.V.I. Puglia e Budget di Salute.</p>
+                    <ul class="metodo-highlights">
+                        <li style="color: var(--text-dark);">PNRR Missione 5 (Inclusione)</li>
+                        <li style="color: var(--text-dark);">PRO.V.I. Regione Puglia</li>
+                        <li style="color: var(--text-dark);">Budget di Salute</li>
+                        <li style="color: var(--text-dark);">FNA e contributi comunali</li>
+                    </ul>
+                </div>
+                
+                <div class="metodo-card" style="background: white; border: 2px solid var(--primary);">
+                    <div class="metodo-number" style="color: var(--primary);">03</div>
+                    <h3 style="color: var(--primary);">Tutela Amministrativa</h3>
+                    <p style="color: var(--text-dark);">Istruttoria tecnica completa per l'attuazione dei Progetti Individuali, riducendo il rischio di contenzioso per l'Ente.</p>
+                    <ul class="metodo-highlights">
+                        <li style="color: var(--text-dark);">Perizie tecniche inattaccabili</li>
+                        <li style="color: var(--text-dark);">Documentazione amministrativa</li>
+                        <li style="color: var(--text-dark);">Prevenzione contenzioso</li>
+                        <li style="color: var(--text-dark);">Compliance normativa completa</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Perché Scegliermi</div>
+                <h2>Il valore della competenza ibrida</h2>
+                <p>Cosa rende unico il mio approccio rispetto ai servizi tradizionali</p>
+            </div>
+            
+            <div class="why-grid">
+                <div class="why-card fade-in">
+                    <div class="why-icon">🎯</div>
+                    <h3>Competenza Ibrida Unica</h3>
+                    <p><strong>Architetto + Case Manager</strong>: questa doppia formazione mi permette di essere l'unico interlocutore che gestisce contemporaneamente gli aspetti tecnici (abbattimento barriere, progettazione spazi), pedagogici (PEI, supporto educativo) e amministrativi (pratiche, finanziamenti).</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem;">Nella pratica significa: progetto l'adeguamento della tua casa E ti aiuto a ottenere i contributi per i lavori E coordino la scuola E gestisco i rapporti con l'ASL. Tutto con una sola persona di riferimento.</p>
+                </div>
+                
+                <div class="why-card fade-in">
+                    <div class="why-icon">💰</div>
+                    <h3>Investimento Sostenibile</h3>
+                    <p>Ti supporto nell'intercettare i <strong>finanziamenti pubblici</strong> disponibili (PNRR Missione 5, Fondo Nazionale Autonomia, PRO.V.I. regionali, contributi comunali) che possono coprire integralmente o parzialmente il costo della consulenza e degli interventi necessari.</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem;">In molti casi il progetto si autofinanzia: ti aiuto a ottenere contributi che non solo coprono i lavori di adeguamento ma anche il supporto professionale. Non devi anticipare tutto di tasca tua.</p>
+                </div>
+                
+                <div class="why-card fade-in">
+                    <div class="why-icon">📋</div>
+                    <h3>Gestione Completa della Burocrazia</h3>
+                    <p>Mi occupo personalmente di <strong>tutti i rapporti burocratici</strong>: convocazioni ASL per il Profilo di Funzionamento, comunicazioni con Uffici di Piano, coordinamento con le scuole, presentazione domande di contributo, rendicontazione finanziamenti.</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem;">Tu hai un unico referente che gestisce tutta la rete di attori. Non devi più inseguire 5-6 professionisti diversi, ricordarti scadenze, tradurre documenti incomprensibili. Penso a tutto io, tu ti concentri sulla tua famiglia o sul tuo lavoro.</p>
+                </div>
+            </div>
+            
+            <div class="emergency-box">
+                <h3>⚡ Hai bisogno di supporto immediato?</h3>
+                <p><strong>Situazioni comuni in cui le famiglie mi contattano:</strong></p>
+                <p style="margin-top: 0.5rem;">✓ Hai ricevuto una convocazione dall'ASL per il Profilo di Funzionamento e non sai cosa aspettarti?<br>
+                ✓ Vuoi richiedere il Progetto di Vita ma non sai da dove iniziare?<br>
+                ✓ La scuola propone un PEI che non ti convince?<br>
+                ✓ Devi adeguare la casa ma non sai se esistono contributi?<br>
+                ✓ Sei un dirigente scolastico o responsabile di Ambito e hai liste d'attesa da gestire?</p>
+                <p style="margin-top: 1.5rem; font-size: 1.05rem;"><strong>Scarica gratuitamente la mia Mini-Guida</strong> con i primi passi da compiere e le domande da fare agli uffici.</p>
+                <a href="#contatti" class="btn-emergency">Richiedi la Mini-Guida Gratuita</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="target-section" id="target">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Partnership</div>
+                <h2>A chi mi rivolgo</h2>
+                <p>Lavoro con diversi attori del territorio per costruire reti di supporto efficaci e sostenibili</p>
+            </div>
+            
+            <div class="targets-grid">
+                <div class="target-card fade-in">
+                    <div class="target-icon">🏛️</div>
+                    <h3>Ambiti Territoriali e Comuni</h3>
+                    <p>Supporto tecnico-amministrativo per la gestione efficiente dei servizi di inclusione territoriale:</p>
+                    <ul>
+                        <li>Smaltimento liste d'attesa Progetti Individuali (Art. 14 L. 328/00)</li>
+                        <li>Supporto tecnico e rendicontazione per Missione 5 PNRR</li>
+                        <li>Consulenza specialistica per l'attivazione dei Budget di Salute</li>
+                        <li>Redazione perizie tecniche per l'adattamento domestico e l'autonomia</li>
+                        <li>Coordinamento integrato servizi socio-sanitari</li>
+                        <li>Prevenzione del contenzioso amministrativo</li>
+                    </ul>
+                </div>
+                
+                <div class="target-card fade-in">
+                    <div class="target-icon">🏫</div>
+                    <h3>Scuole e Istituti</h3>
+                    <p>Supporto tecnico per dirigenti scolastici, docenti e personale educativo nella creazione di ambienti scolastici realmente inclusivi e accessibili:</p>
+                    <ul>
+                        <li><strong>PEI e PDP efficaci</strong>: non solo adempimenti burocratici ma strumenti operativi realmente utili per docenti e studenti</li>
+                        <li><strong>Abbattimento barriere</strong>: progettazione tecnica per rendere gli spazi scolastici accessibili a tutti (aule, laboratori, palestre, cortili)</li>
+                        <li><strong>Formazione docenti</strong>: aggiornamento su didattica inclusiva, tecnologie assistive e metodologie innovative</li>
+                        <li><strong>Coordinamento famiglia-scuola-ASL</strong>: facilitazione dei rapporti e delle comunicazioni tra tutti gli attori</li>
+                        <li><strong>Orientamento post-diploma</strong>: percorsi verso l'autonomia, la formazione professionale o l'università</li>
+                    </ul>
+                </div>
+                
+                <div class="target-card fade-in">
+                    <div class="target-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Famiglie</h3>
+                    <p>Ti accompagno in ogni fase del percorso, traducendo la burocrazia in azioni concrete e aiutandoti a far valere i diritti di tuo figlio/a:</p>
+                    <ul>
+                        <li><strong>Richiesta Progetto di Vita</strong>: ti guido passo dopo passo su come richiederlo al tuo Comune e cosa aspettarti</li>
+                        <li><strong>Convocazioni ASL</strong>: ti preparo e ti affianco negli incontri per il Profilo di Funzionamento e la valutazione multidimensionale</li>
+                        <li><strong>Contributi economici</strong>: ti aiuto a individuare e richiedere tutti i contributi disponibili (FNA, PRO.V.I., 104, accompagnamento, assegno unico maggiorato)</li>
+                        <li><strong>Adattamento della casa</strong>: progetto gli interventi necessari per rendere l'abitazione sicura e funzionale, con richiesta contributi per i lavori</li>
+                        <li><strong>Scuola</strong>: ti supporto nei rapporti con dirigente e docenti per garantire un PEI/PDP adeguato</li>
+                        <li><strong>Un alleato, non un burocrate</strong>: parlo la tua lingua e sono dalla tua parte</li>
+                    </ul>
+                </div>
+                
+                <div class="target-card fade-in">
+                    <div class="target-icon">🤝</div>
+                    <h3>Enti del Terzo Settore e Associazioni</h3>
+                    <p>Partnership strategiche con cooperative sociali, associazioni di categoria e organizzazioni del territorio per progetti condivisi di inclusione:</p>
+                    <ul>
+                        <li><strong>Co-progettazione</strong>: sviluppo di progetti innovativi per bandi regionali, nazionali ed europei</li>
+                        <li><strong>Coordinamento reti territoriali</strong>: facilitazione della collaborazione tra più enti per interventi integrati</li>
+                        <li><strong>Valutazione di impatto sociale</strong>: misurazione dei risultati dei vostri progetti con metodologie scientifiche</li>
+                        <li><strong>Formazione operatori</strong>: aggiornamento del personale su normative, strumenti e metodologie dell'inclusione</li>
+                        <li><strong>Consulenza tecnica su progetti</strong>: supporto nella progettazione di servizi residenziali, semiresidenziali e domiciliari accessibili</li>
+                        <li><strong>Accreditamento servizi</strong>: supporto tecnico per rispondere ai requisiti regionali di accreditamento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contatti">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Parliamone insieme</h2>
+                <p style="margin-bottom: 1rem;">Ogni situazione è unica e merita un'analisi personalizzata. Che tu sia una famiglia, un dirigente scolastico, un responsabile di Ambito o un'associazione, posso aiutarti a trovare la soluzione migliore.</p>
+                <p style="font-size: 1.1rem; opacity: 0.95;">La prima consulenza è sempre gratuita e senza impegno: parliamo della tua situazione e valutiamo insieme il percorso da seguire.</p>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nome">Nome e Cognome *</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ente">Ente/Organizzazione</label>
+                            <input type="text" id="ente" name="ente">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ruolo">Mi rivolgo come *</label>
+                            <select id="ruolo" name="ruolo" required>
+                                <option value="">Seleziona...</option>
+                                <option value="ambito">Ambito Territoriale/Comune</option>
+                                <option value="scuola">Scuola/Istituto</option>
+                                <option value="famiglia">Famiglia</option>
+                                <option value="terzo-settore">Ente Terzo Settore</option>
+                                <option value="associazione">Associazione di Categoria</option>
+                                <option value="altro">Altro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefono">Telefono</label>
+                            <input type="tel" id="telefono" name="telefono">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="messaggio">Messaggio *</label>
+                            <textarea id="messaggio" name="messaggio" required placeholder="Descrivimi brevemente le tue esigenze o scrivi 'Richiedo la Mini-Guida gratuita' se vuoi ricevere il materiale informativo..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">Invia Richiesta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dati Professionali</h3>
+                    <p><strong>Arch. Fabio Bisciglia</strong></p>
+                    <p style="margin-top: 0.8rem;">Case Manager dell'Inclusione</p>
+                    <p style="margin-top: 0.8rem;">Iscritto all'Ordine degli Architetti<br>della Provincia di Brindisi al n. 581</p>
+                    <p style="margin-top: 0.8rem;">P.IVA: 02913970782</p>
+                    <p style="margin-top: 0.8rem;">📧 PEC: <a href="mailto:fabio.bisciglia@archiworldpec.it" style="color: rgba(255, 255, 255, 0.8);">fabio.bisciglia@archiworldpec.it</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Servizi</h3>
+                    <a href="#servizi">Valutazione e Pianificazione</a>
+                    <a href="#servizi">Coordinamento Servizi</a>
+                    <a href="#servizi">Supporto alle Famiglie</a>
+                    <a href="#servizi">Progetti Scolastici</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contatti</h3>
+                    <p>📧 <a href="/cdn-cgi/l/email-protection#127473707b7d3c707b61717b757e7b7352757f737b7e3c717d7f" style="color: rgba(255, 255, 255, 0.8);"><span class="__cf_email__" data-cfemail="224443404b4d0c404b51414b454e4b4362454f434b4e0c414d4f">[email&#160;protected]</span></a></p>
+                    <p>✉️ PEC: <a href="/cdn-cgi/l/email-protection#553334373c3a7b373c26363c32393c34153427363d3c223a2739312530367b3c21" style="color: rgba(255, 255, 255, 0.8);"><span class="__cf_email__" data-cfemail="95f3f4f7fcfabbf7fce6f6fcf2f9fcf4d5f4e7f6fdfce2fae7f9f1e5f0f6bbfce1">[email&#160;protected]</span></a></p>
+                    <p>📱 <a href="tel:+393492582819" style="color: rgba(255, 255, 255, 0.8);">+39 349 258 2819</a></p>
+                    <p>📍 Puglia (Brindisi e provincia)</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Ricevo su appuntamento</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Seguimi</h3>
+                    <a href="https://www.linkedin.com/in/fabio-bisciglia-379288226" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="#" style="opacity: 0.5;">Facebook (in arrivo)</a>
+                    <a href="#" style="opacity: 0.5;">Instagram (in arrivo)</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Arch. Fabio Bisciglia - Case Manager Inclusione. Tutti i diritti riservati. | Privacy Policy | Cookie Policy</p>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.que
